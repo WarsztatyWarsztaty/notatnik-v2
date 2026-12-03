@@ -30,6 +30,7 @@ Program jest przeznaczony dla jednej osoby, która chce przechowywać swoje nota
 - Nie wysyła tytułów ani treści notatek do zewnętrznych usług.
 - Nie wprowadza wyszukiwania ani filtrowania notatek w tej wersji.
 - Nie zmienia ani nie usuwa zapisanych danych bez wyraźnego działania użytkownika.
+- Nie importuje automatycznie danych ze starego pliku `notes.json`.
 
 ## Kryteria akceptacji
 
@@ -72,6 +73,18 @@ Kiedy podczas korzystania z programu wystąpi błąd lub program będzie informo
 **K10. Pusta notatka**
 
 Kiedy użytkownik spróbuje zapisać notatkę z pustym tytułem lub pustą treścią, to program nie zapisze takiej notatki. Sprawdzenie: spróbować zapisać notatkę bez tytułu, a następnie bez treści i sprawdzić, czy liczba zapisanych notatek się nie zmieniła.
+
+**K11. Brak pliku z notatkami**
+
+Kiedy program zostanie uruchomiony bez istniejącego pliku `notatki.md`, to wyświetli pustą listę i utworzy plik przy pierwszym zapisie notatki. Sprawdzenie: usunąć plik, uruchomić program, sprawdzić pustą listę, a następnie zapisać notatkę i sprawdzić, czy plik powstał.
+
+**K12. Ochrona uszkodzonego pliku**
+
+Kiedy program napotka uszkodzony plik `notatki.md`, to poinformuje użytkownika o błędzie i nie zastąpi jego zawartości pustą listą. Sprawdzenie: przygotować kopię pliku, umieścić w nim nieprawidłową zawartość, uruchomić program i sprawdzić, czy plik nie został nadpisany.
+
+**K13. Bezpieczny zapis**
+
+Kiedy zapis notatki nie będzie możliwy, to program poinformuje użytkownika o błędzie, a wcześniej zapisane dane pozostaną zachowane. Sprawdzenie: zablokować możliwość zapisu do pliku, spróbować zapisać nową notatkę i sprawdzić, czy poprzednia zawartość pliku pozostała niezmieniona.
 
 ## Do ustalenia
 
