@@ -53,3 +53,35 @@ Data odczytania źródła: 2026-12-03.
 **Dlaczego nie stosujemy całego mechanizmu Spec Kit?**
 
 Notatnik jest małym, jednoosobowym projektem. Pełny proces Spec Kit, z rozbudowanym podziałem na specyfikacje, plany, zadania i kontrole zgodności, byłby nieproporcjonalny do skali tego programu. Na tym etapie wystarczą krótkie zasady projektu i zapisy najważniejszych decyzji.
+
+## Kryteria akceptacji — pięć zdań z zadania 4.3
+
+**1. Program obsługuje polskie znaki.**
+
+Kiedy użytkownik zapisze notatkę zawierającą polskie znaki, na przykład „Zażółć gęślą jaźń”, to znaki zostaną poprawnie zapisane w pliku `notatki.md` i wyświetlone w programie.
+
+Sprawdzenie: zapisać notatkę z polskimi znakami, zamknąć program, uruchomić go ponownie i sprawdzić tytuł oraz treść.
+
+**2. Lista notatek jest zawsze aktualna.**
+
+Kiedy użytkownik doda, edytuje lub usunie notatkę, to lista będzie przedstawiała aktualny stan zapisanych danych.
+
+Sprawdzenie: wykonać kolejno dodanie, edycję i usunięcie notatki. Po każdej operacji porównać listę z zawartością pliku `notatki.md`.
+
+**3. Zapis jest bezpieczny.**
+
+Kiedy zapis notatki nie będzie możliwy, to program poinformuje użytkownika o błędzie, a wcześniej zapisane dane pozostaną zachowane.
+
+Sprawdzenie: zablokować możliwość zapisu do pliku, spróbować zapisać nową notatkę i sprawdzić, czy poprzednia zawartość pliku pozostała niezmieniona.
+
+**4. Pusta notatka nie jest zapisywana.**
+
+Kiedy użytkownik spróbuje zapisać notatkę z pustym tytułem lub pustą treścią, to program nie zapisze takiej notatki.
+
+Sprawdzenie: spróbować zapisać notatkę bez tytułu, a następnie bez treści, i sprawdzić, czy liczba zapisanych notatek się nie zmieniła.
+
+**5. Program działa po ponownym uruchomieniu.**
+
+Kiedy użytkownik zamknie program i uruchomi go ponownie, to wcześniej zapisane notatki nadal będą dostępne.
+
+Sprawdzenie: zapisać kilka notatek, zamknąć program, uruchomić go ponownie i porównać listę z zawartością pliku `notatki.md`.
