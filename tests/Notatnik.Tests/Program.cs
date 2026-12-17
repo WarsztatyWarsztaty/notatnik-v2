@@ -17,7 +17,8 @@ List<(string Name, Action Test)> tests =
         TestRunner.AssertEqual(updated, note.UpdatedAt, "Data zmiany powinna zostać zachowana");
     }),
     .. MarkdownNoteParserTests.GetTests(),
-    .. NoteRepositoryTests.GetTests()
+    .. NoteRepositoryTests.GetTests(),
+    .. NoteServiceTests.GetTests()
 ];
 
 return TestRunner.RunAll(tests);

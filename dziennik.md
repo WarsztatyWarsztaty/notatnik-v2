@@ -50,3 +50,7 @@ Uruchomiono świeżą sesję planowania z dołączonymi wyłącznie dwoma plikam
 ### T03
 - Sprawdzone: `dotnet build Notatnik.sln` oraz `dotnet run --project tests/Notatnik.Tests --no-build`.
 - Wynik: 0 błędów, 0 ostrzeżeń; `8 zaliczonych, 0 nieudanych` (brak pliku przy starcie, powstanie przy pierwszym zapisie, ochrona uszkodzonego pliku, ochrona pliku tylko do odczytu i zablokowanego strumieniem).
+
+### T04
+- Sprawdzone: `dotnet build Notatnik.sln` oraz `dotnet run --project tests/Notatnik.Tests --no-build`.
+- Wynik: 0 błędów, 0 ostrzeżeń; `13 zaliczonych, 0 nieudanych` (dodawanie, sortowanie po `Zmieniono`/`Utworzono`, edycja bez duplikatu z zachowaniem GUID/`Utworzono`, zapis bez zmian, usuwanie, puste/białe znaki, blokada uszkodzonego pliku).
