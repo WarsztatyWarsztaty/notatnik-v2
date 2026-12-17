@@ -1,6 +1,168 @@
 <Window x:Class="Notatnik.App.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Notatnik" Height="560" Width="860" MinHeight="420" MinWidth="640">
-    <Grid />
+        Title="Notatnik"
+        Height="600"
+        Width="920"
+        MinHeight="440"
+        MinWidth="680"
+        WindowStartupLocation="CenterScreen"
+        Background="#F7F8FA">
+    <Grid Margin="16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="290" MinWidth="220" />
+            <ColumnDefinition Width="16" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Lewa kolumna: lista zapisanych notatek -->
+        <Border Grid.Column="0"
+                Grid.Row="0"
+                Background="White"
+                BorderBrush="#D8DEE6"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="12">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top"
+                           Text="Zapisane notatki"
+                           FontSize="16"
+                           FontWeight="SemiBold"
+                           Foreground="#1F2937"
+                           Margin="0,0,0,10" />
+
+                <Button x:Name="NewButton"
+                        DockPanel.Dock="Bottom"
+                        Content="Nowa notatka"
+                        Height="34"
+                        Margin="0,10,0,0"
+                        Padding="12,4"
+                        Background="#2563EB"
+                        Foreground="White"
+                        BorderThickness="0"
+                        FontWeight="SemiBold"
+                        Cursor="Hand" />
+
+                <ListBox x:Name="NotesListBox"
+                         BorderBrush="#E5E7EB"
+                         BorderThickness="1"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="4,6">
+                                <TextBlock Text="{Binding Title}"
+                                           FontWeight="SemiBold"
+                                           FontSize="13.5"
+                                           Foreground="#111827"
+                                           TextTrimming="CharacterEllipsis" />
+                                <TextBlock Text="{Binding FormattedUpdatedAt}"
+                                           FontSize="11.5"
+                                           Foreground="#6B7280"
+                                           Margin="0,2,0,0" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+        <!-- Prawa kolumna: edytor tytułu i treści -->
+        <Border Grid.Column="2"
+                Grid.Row="0"
+                Background="White"
+                BorderBrush="#D8DEE6"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="16">
+            <DockPanel>
+                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                    <TextBlock x:Name="ModeTextBlock"
+                               Text="Nowa notatka"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Foreground="#1F2937"
+                               VerticalAlignment="Center" />
+                    <StackPanel DockPanel.Dock="Right"
+                                Orientation="Horizontal"
+                                HorizontalAlignment="Right">
+                        <Button x:Name="DeleteButton"
+                                Content="Usuń"
+                                Height="32"
+                                Padding="14,4"
+                                Margin="0,0,8,0"
+                                Background="#FEE2E2"
+                                Foreground="#991B1B"
+                                BorderBrush="#FCA5A5"
+                                BorderThickness="1"
+                                IsEnabled="False"
+                                Cursor="Hand" />
+                        <Button x:Name="SaveButton"
+                                Content="Zapisz"
+                                Height="32"
+                                Padding="18,4"
+                                Background="#16A34A"
+                                Foreground="White"
+                                BorderThickness="0"
+                                FontWeight="SemiBold"
+                                Cursor="Hand" />
+                    </StackPanel>
+                </DockPanel>
+
+                <TextBlock DockPanel.Dock="Top"
+                           Text="Tytuł"
+                           FontWeight="SemiBold"
+                           Foreground="#374151"
+                           Margin="0,0,0,4" />
+
+                <TextBox x:Name="TitleTextBox"
+                         DockPanel.Dock="Top"
+                         Height="34"
+                         Padding="8,6"
+                         FontSize="14"
+                         VerticalContentAlignment="Center"
+                         AcceptsReturn="False"
+                         BorderBrush="#D1D5DB"
+                         BorderThickness="1"
+                         Margin="0,0,0,12" />
+
+                <TextBlock DockPanel.Dock="Top"
+                           Text="Treść notatki"
+                           FontWeight="SemiBold"
+                           Foreground="#374151"
+                           Margin="0,0,0,4" />
+
+                <TextBox x:Name="ContentTextBox"
+                         Padding="8"
+                         FontSize="14"
+                         AcceptsReturn="True"
+                         AcceptsTab="True"
+                         TextWrapping="Wrap"
+                         VerticalScrollBarVisibility="Auto"
+                         HorizontalScrollBarVisibility="Disabled"
+                         BorderBrush="#D1D5DB"
+                         BorderThickness="1" />
+            </DockPanel>
+        </Border>
+
+        <!-- Pasek stanu i komunikatów -->
+        <Border Grid.Column="0"
+                Grid.ColumnSpan="3"
+                Grid.Row="1"
+                Margin="0,12,0,0"
+                Padding="12,8"
+                Background="#EEF2F7"
+                BorderBrush="#D8DEE6"
+                BorderThickness="1"
+                CornerRadius="6">
+            <TextBlock x:Name="StatusTextBlock"
+                       Text="Gotowy do pracy."
+                       FontSize="13"
+                       Foreground="#1F2937"
+                       TextWrapping="Wrap" />
+        </Border>
+    </Grid>
 </Window>

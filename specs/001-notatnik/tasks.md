@@ -8,7 +8,7 @@
       Gotowe, gdy: testy `NoteRepository` dla `K5`, `K8`, `K11`, `K12`, `K13` przechodzą bez naruszenia pliku przy błędzie. Commit: `T03: Zaimplementuj repozytorium pliku z bezpiecznym zapisem`.
 - [x] T04 Zaimplementuj `NoteService.cs` (sortowanie po `Zmieniono`/`Utworzono`, CRUD bez duplikatów, walidacja pustych i białych znaków, brak zmian przy edycji, blokada przy uszkodzonym pliku, polskie komunikaty) oraz testy serwisu.
       Gotowe, gdy: pełny zestaw testów `Notatnik.Tests` przechodzi dla `K1`–`K13`. Commit: `T04: Zaimplementuj serwis notatek, walidację i testy`.
-- [ ] T05 Zbuduj układ okna głównego `MainWindow.xaml` (lista notatek z tytułem i datą `Zmieniono`, jednowierszowe pole tytułu, wieloliniowe pole treści jako zwykły tekst, przyciski „Nowa notatka”, „Zapisz”, „Usuń”, pasek komunikatów po polsku).
+- [x] T05 Zbuduj układ okna głównego `MainWindow.xaml` (lista notatek z tytułem i datą `Zmieniono`, jednowierszowe pole tytułu, wieloliniowe pole treści jako zwykły tekst, przyciski „Nowa notatka”, „Zapisz”, „Usuń”, pasek komunikatów po polsku).
       Gotowe, gdy: `dotnet build Notatnik.sln` przechodzi bez błędów i wszystkie kontrolki oraz etykiety w `MainWindow.xaml` są po polsku (`K9`). Commit: `T05: Zbuduj układ okna głównego w MainWindow.xaml`.
 - [ ] T06 Połącz `App.xaml.cs` i `MainWindow.xaml.cs` z `NoteService` (start bez pliku, odświeżanie listy, potwierdzenia usunięcia i niezapisanych zmian, blokada przy uszkodzonym pliku, zachowanie tekstu przy błędzie zapisu).
       Gotowe, gdy: `dotnet build Notatnik.sln` przechodzi bez błędów, aplikacja WPF uruchamia się poprawnie, a wszystkie testy `Notatnik.Tests` przechodzą (`K1`–`K13`). Commit: `T06: Połącz okno WPF z logiką serwisu i obsługą błędów`.
