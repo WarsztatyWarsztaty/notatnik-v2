@@ -58,3 +58,7 @@ Uruchomiono świeżą sesję planowania z dołączonymi wyłącznie dwoma plikam
 ### T05
 - Sprawdzone: `dotnet build Notatnik.sln` po utworzeniu układu `src/Notatnik.App/MainWindow.xaml`.
 - Wynik: kompilacja powiodła się (0 błędów, 0 ostrzeżeń); wszystkie etykiety (`Zapisane notatki`, `Nowa notatka`, `Tytuł`, `Treść notatki`, `Zapisz`, `Usuń`, `Gotowy do pracy.`) są po polsku.
+
+### T06
+- Sprawdzone: `dotnet build Notatnik.sln`, `dotnet run --project tests/Notatnik.Tests --no-build` oraz uruchomienie `Notatnik.App.exe` w katalogu roboczym bez `notatki.md`.
+- Wynik: 0 błędów, 0 ostrzeżeń; `13 zaliczonych, 0 nieudanych`; aplikacja WPF uruchomiła się poprawnie (`APP_ALIVE:True`).
