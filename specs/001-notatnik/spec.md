@@ -1,5 +1,8 @@
 # 001 — Notatnik: zapis, edycja i przegląd notatek
 
+**Utworzono:** 2026-12-10
+**Status:** Szkic (otwarte pytania w sekcji „Do ustalenia”)
+
 ## Cel
 
 Celem programu jest umożliwienie jednej osobie zapisywania, przeglądania, edytowania i usuwania własnych notatek na jednym komputerze. Notatki mają być zachowane po zamknięciu programu i możliwe do odczytania również poza nim, w zwykłym edytorze tekstu.
