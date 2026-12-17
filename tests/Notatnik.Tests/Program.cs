@@ -1,8 +1,8 @@
 using Notatnik.Core.Models;
 using Notatnik.Tests;
 
-var tests = new List<(string Name, Action Test)>
-{
+List<(string Name, Action Test)> tests =
+[
     ("T01: Model Note przechowuje pola podstawowe", () =>
     {
         Guid id = Guid.NewGuid();
@@ -15,7 +15,8 @@ var tests = new List<(string Name, Action Test)>
         TestRunner.AssertEqual("mleko", note.Content, "Treść powinna zostać zachowana");
         TestRunner.AssertEqual(created, note.CreatedAt, "Data utworzenia powinna zostać zachowana");
         TestRunner.AssertEqual(updated, note.UpdatedAt, "Data zmiany powinna zostać zachowana");
-    })
-};
+    }),
+    .. MarkdownNoteParserTests.GetTests()
+];
 
 return TestRunner.RunAll(tests);

@@ -42,3 +42,7 @@ Uruchomiono świeżą sesję planowania z dołączonymi wyłącznie dwoma plikam
 ### T01
 - Sprawdzone: `dotnet build Notatnik.sln` (`Notatnik.Core`, `Notatnik.App`, `Notatnik.Tests`) oraz `dotnet run --project tests/Notatnik.Tests`.
 - Wynik: kompilacja powiodła się (0 błędów, 0 ostrzeżeń), testy: `1 zaliczonych, 0 nieudanych`.
+
+### T02
+- Sprawdzone: `dotnet build Notatnik.sln` oraz `dotnet run --project tests/Notatnik.Tests --no-build`.
+- Wynik: 0 błędów, 0 ostrzeżeń; `5 zaliczonych, 0 nieudanych` (w tym polskie znaki UTF-8, `---` i `## ` wewnątrz treści, pusty plik, wykrywanie uszkodzonego GUID/brakującego separatora).
