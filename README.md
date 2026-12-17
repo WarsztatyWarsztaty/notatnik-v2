@@ -142,3 +142,36 @@ Przegląd pierwszej wersji `specs/001-notatnik/spec.md` wykonał agent w śwież
 - **Wycieki wykryte w pierwszej wersji:** brak nazw plików kodu źródłowego, klas czy bibliotek; jako drobne wycieki projektowe wskazano odwołanie do zewnętrznej „decyzji 0001” bez pokazania formatu na miejscu, nazwę starego pliku `notes.json` oraz założenie formularza okienkowego („przycisk zapisu”, „pola edycji na ekranie”) w sekcji `Do ustalenia`.
 - **Pytania bez odpowiedzi wykryte w przeglądzie:** brak dokładnego formatu `notatki.md` w samej specyfikacji, brak kryterium sortowania (`Utworzono` vs `Zmieniono`), brak decyzji co do potwierdzania usunięcia i ochrony niezapisanych zmian, brak reguł dla białych znaków/edycji do pustego stanu, brak zasad obsługi `---` i `## ` w treści notatki, brak definicji uszkodzonego pliku oraz brak wskazania typu aplikacji i lokalizacji pliku.
 - **Poprawki po przeglądzie:** do `specs/001-notatnik/spec.md` dopisano bezpośrednio format sekcji `notatki.md`, usunięto wyciekujące szczegóły UI z sekcji `Do ustalenia`, doprecyzowano kryteria `K1`–`K13` (w tym zachowanie niezapisanego tekstu w `K13` i polskie etykiety w `K9`) oraz zebrano wszystkie otwarte decyzje jako punkty `[DO USTALENIA]`.
+
+## Narzędzia SDD i poziomy wg Böckeler (zadania 4.4–4.7)
+
+### Zadanie 4.4 — Cztery pliki w dwóch narzędziach oraz trzy poziomy SDD
+
+**Cztery pliki pętli i ich odpowiedniki w dwóch narzędziach (Spec Kit oraz Kiro):**
+
+| Rola w pętli (nasz projekt) | Spec Kit | Kiro |
+| --- | --- | --- |
+| `konstytucja.md` | `/speckit.constitution` → `constitution.md` | pliki sterujące: `product.md`, `tech.md`, `structure.md` |
+| `spec.md` | `/speckit.specify` → `spec.md` | `requirements.md` (zapis EARS) |
+| `plan.md` | `/speckit.plan` → `plan.md` | `design.md` |
+| `tasks.md` | `/speckit.tasks` → `tasks.md` | `tasks.md` (z przyciskiem `Start task`) |
+| kod i sprawdzenie | `/speckit.implement`, `/speckit.analyze` | odhaczanie i uruchamianie zadań w edytorze |
+
+**Trzy poziomy SDD według Birgitty Böckeler:**
+
+1. **Spec-first:** przemyślana specyfikacja powstaje przed kodem i służy do zbudowania bieżącego zadania z pomocą AI.
+2. **Spec-anchored:** specyfikacja jest utrzymywana również po zakończeniu zadania jako źródło prawdy przy dalszym rozwoju i utrzymaniu funkcji.
+3. **Spec-as-source:** specyfikacja jest głównym plikiem źródłowym projektu — człowiek edytuje wyłącznie ją, a kod generuje się z niej automatycznie bez ręcznych poprawek.
+
+**Poziom naszego projektu:** `notatnik-v2` znajduje się na poziomie **spec-first**, ponieważ tworzymy konstytucję, ADR i `specs/001-notatnik/spec.md` przed rozpoczęciem kodowania w celu zlecenia budowy, bez wdrożonego jeszcze cyklu stałej aktualizacji specyfikacji przy kolejnych zmianach po wydaniu.
+
+### Zadania 4.5 i 4.6 — Zapis w `dziennik.md`
+
+- Porównanie `specs/001-notatnik/spec.md` z szablonem Spec Kit oraz dwie decyzje (zadanie 4.5) znajdują się w [`dziennik.md`](dziennik.md).
+- Porównanie planu wygenerowanego w trybie planowania edytora z planem z lekcji 4c (zadanie 4.6) znajduje się w [`dziennik.md`](dziennik.md).
+
+### Zadanie 4.7 — Przejście z `spec-first` na `spec-anchored`
+
+Na podstawie sekcji *Definition* artykułu Birgitty Böckeler (*Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl*, 15.10.2025):
+
+Aby `notatnik-v2` stał się projektem **spec-anchored**, a nie tylko **spec-first**, każda kolejna zmiana funkcji po zbudowaniu aplikacji musiałaby najpierw aktualizować `specs/001-notatnik/spec.md` i powiązane kryteria akceptacji, tak aby żywa specyfikacja pozostawała aktualnym źródłem utrzymania zamiast jednorazowego dokumentu sprzed pierwszego kodowania.
