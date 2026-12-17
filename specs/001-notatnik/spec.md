@@ -1,7 +1,7 @@
 # 001 — Notatnik: zapis, edycja i przegląd notatek
 
 **Utworzono:** 2026-12-10
-**Status:** Szkic (otwarte pytania w sekcji „Do ustalenia”)
+**Status:** Gotowa do planu
 
 ## Cel
 
@@ -13,13 +13,14 @@ Program jest przeznaczony dla jednej osoby, która chce przechowywać swoje nota
 
 ## Co robi
 
-1. Umożliwia utworzenie nowej notatki zawierającej tytuł i treść.
-2. Wyświetla listę zapisanych notatek.
-3. Umożliwia wybranie zapisanej notatki i wyświetlenie jej treści jako zwykłego tekstu.
-4. Umożliwia edycję istniejącej notatki (zmianę tytułu lub treści).
-5. Umożliwia usunięcie wybranej notatki na wyraźne polecenie użytkownika.
-6. Zachowuje dla każdej notatki jej identyfikator (GUID), datę utworzenia i datę ostatniej modyfikacji.
-7. Przechowuje wszystkie notatki w jednym pliku `notatki.md` w kodowaniu UTF-8, układając je od najnowszej do najstarszej. Każda notatka ma w pliku postać osobnej sekcji:
+1. Działa jako desktopowy program okienkowy na system Windows bez połączenia z internetem.
+2. Umożliwia utworzenie nowej notatki zawierającej tytuł i treść (dopuszczalne są powtarzające się tytuły, ponieważ tożsamość określa identyfikator GUID).
+3. Wyświetla listę zapisanych notatek (tytuł oraz datę ostatniej modyfikacji) ułożoną od najnowszej do najstarszej.
+4. Umożliwia wybranie zapisanej notatki i wyświetlenie jej treści jako zwykłego tekstu.
+5. Umożliwia edycję istniejącej notatki (zmianę tytułu lub treści). Przy próbie zmiany wybranej notatki lub zamknięcia programu z niezapisanymi zmianami prosi o potwierdzenie.
+6. Umożliwia usunięcie wybranej notatki po potwierdzeniu przez użytkownika w oknie dialogowym.
+7. Zachowuje dla każdej notatki jej identyfikator (GUID), datę utworzenia i datę ostatniej modyfikacji.
+8. Przechowuje wszystkie notatki w jednym pliku `notatki.md` w folderze roboczym programu (kodowanie UTF-8), układając je według daty ostatniej modyfikacji (`Zmieniono`) malejąco (przy równych datach według `Utworzono` malejąco). Każda notatka ma w pliku postać osobnej sekcji:
 
 ```markdown
 ## Tytuł notatki
@@ -32,9 +33,10 @@ Treść notatki.
 ---
 ```
 
-8. Po ponownym uruchomieniu odczytuje wcześniej zapisane notatki z pliku `notatki.md`.
-9. Obsługuje polskie znaki w tytułach, treściach notatek oraz we wszystkich etykietach i komunikatach programu.
-10. Informuje użytkownika po polsku o błędach i stanie wykonywanych operacji.
+9. Rozpoznaje początek sekcji wyłącznie po parze nagłówka `## <tytuł>` i bezpośrednio następującego wiersza `<!-- id: <GUID> -->`, dzięki czemu linie `---` oraz `## ` w samej treści notatki pozostają częścią treści.
+10. Po ponownym uruchomieniu odczytuje wcześniej zapisane notatki z pliku `notatki.md` i odświeża listę po każdej operacji w programie (bez śledzenia zmian zewnętrznych w tle podczas działania).
+11. Obsługuje polskie znaki w tytułach, treściach notatek oraz we wszystkich etykietach i komunikatach programu.
+12. Informuje użytkownika po polsku o błędach i stanie wykonywanych operacji.
 
 ## Czego nie robi
 
@@ -54,15 +56,15 @@ Kiedy użytkownik utworzy notatkę z tytułem „Zakupy” i treścią „mleko�
 
 **K2. Kolejność notatek**
 
-Kiedy użytkownik zapisze co najmniej trzy notatki w różnym czasie, to lista i zawartość pliku `notatki.md` będą przedstawiały je od najnowszej do najstarszej. Sprawdzenie: utworzyć co najmniej trzy notatki w różnym czasie i porównać kolejność na liście oraz kolejność sekcji `##` w pliku.
+Kiedy użytkownik zapisze co najmniej trzy notatki w różnym czasie, to lista i zawartość pliku `notatki.md` będą przedstawiały je od najnowszej do najstarszej według daty `Zmieniono` (a przy równych datach według `Utworzono`). Sprawdzenie: utworzyć co najmniej trzy notatki w różnym czasie i porównać kolejność na liście oraz kolejność sekcji `##` w pliku.
 
 **K3. Edycja istniejącej notatki**
 
-Kiedy użytkownik zmieni tytuł lub treść zapisanej notatki i zapisze zmianę, to zmiany zostaną zapisane w tym samym wpisie w `notatki.md`, bez tworzenia duplikatu. Identyfikator GUID i data `Utworzono` pozostaną bez zmian, a data `Zmieniono` zostanie zaktualizowana. Sprawdzenie: edytować notatkę, a następnie porównać w `notatki.md` jej identyfikator, obie daty oraz liczbę sekcji `##` przed zmianą i po niej.
+Kiedy użytkownik zmieni tytuł lub treść zapisanej notatki i zapisze zmianę, to zmiany zostaną zapisane w tym samym wpisie w `notatki.md` bez tworzenia duplikatu, identyfikator GUID i data `Utworzono` pozostaną bez zmian, a data `Zmieniono` zostanie zaktualizowana i wpis trafi na początek listy oraz pliku. Sprawdzenie: edytować starszą notatkę, a następnie porównać w `notatki.md` jej identyfikator, obie daty, pozycję w pliku oraz liczbę sekcji `##` przed zmianą i po niej.
 
 **K4. Usuwanie notatki**
 
-Kiedy użytkownik wyraźnie poleci usunąć wybraną notatkę, to wskazana notatka zostanie usunięta z listy i z pliku `notatki.md`, a pozostałe wpisy zostaną zachowane. Sprawdzenie: usunąć jedną z kilku notatek i sprawdzić listę oraz zawartość pliku.
+Kiedy użytkownik poleci usunąć wybraną notatkę i potwierdzi tę decyzję w oknie dialogowym, to wskazana notatka zostanie usunięta z listy i z pliku `notatki.md`, a pozostałe wpisy zostaną zachowane; przy anulowaniu nic się nie zmienia. Sprawdzenie: usunąć jedną z kilku notatek (a wcześniej wypróbować anulowanie) i sprawdzić listę oraz zawartość pliku.
 
 **K5. Zachowanie danych po ponownym uruchomieniu**
 
@@ -86,7 +88,7 @@ Kiedy podczas korzystania z programu wystąpi błąd, zmiana stanu operacji albo
 
 **K10. Pusta notatka**
 
-Kiedy użytkownik spróbuje zapisać notatkę z pustym tytułem lub pustą treścią, to program nie zapisze takiej notatki i nie zmieni pliku `notatki.md`. Sprawdzenie: spróbować zapisać notatkę bez tytułu, a następnie bez treści i sprawdzić, czy liczba zapisanych notatek w pliku się nie zmieniła.
+Kiedy użytkownik spróbuje zapisać nową lub edytowaną notatkę z pustym tytułem, pustą treścią albo złożonymi wyłącznie z białych znaków, to program wyświetli polski komunikat błędu, nie zapisze takiej notatki i nie zmieni pliku `notatki.md`. Sprawdzenie: spróbować zapisać notatkę bez tytułu, bez treści oraz z samymi spacjami i sprawdzić komunikat oraz liczbę sekcji w pliku.
 
 **K11. Brak pliku z notatkami**
 
@@ -94,7 +96,7 @@ Kiedy program zostanie uruchomiony bez istniejącego pliku `notatki.md`, to wyś
 
 **K12. Ochrona uszkodzonego pliku**
 
-Kiedy program napotka uszkodzony plik `notatki.md`, to poinformuje użytkownika o błędzie po polsku i nie zastąpi zawartości pliku pustą listą. Sprawdzenie: przygotować kopię pliku, umieścić w nim nieprawidłową strukturę, uruchomić program i sprawdzić, czy treść pliku nie została nadpisana.
+Kiedy program napotka niepusty plik `notatki.md` z uszkodzoną strukturą sekcji (brak poprawnego nagłówka `##` z `<!-- id: ... -->` albo brak poprawnych dat `Utworzono`/`Zmieniono`), to poinformuje użytkownika o błędzie po polsku, nie zastąpi zawartości pliku pustą listą i zablokuje zapisywanie zmian do czasu naprawienia pliku. Sprawdzenie: przygotować kopię pliku z nieprawidłową strukturą, uruchomić program, spróbować zapisać notatkę i sprawdzić komunikat oraz nienaruszoną treść pliku.
 
 **K13. Bezpieczny zapis**
 
@@ -102,20 +104,13 @@ Kiedy zapis notatki nie będzie możliwy (np. plik jest tylko do odczytu albo za
 
 ## Do ustalenia
 
-Pytania powstałe podczas przepisywania kryteriów oraz przeglądu w świeżej sesji (przed przygotowaniem planu w kolejnym kroku należy je rozstrzygnąć):
+Brak otwartych pytań — wszystkie wcześniejsze punkty zostały rozstrzygnięte i przeniesione do specyfikacji oraz decyzji 0002:
 
-- [DO USTALENIA] **Lokalizacja pliku `notatki.md`:** czy plik ma znajdować się w folderze uruchomienia programu, czy w stałym katalogu użytkownika (np. `Dokumenty` lub dane aplikacji)?
-- [DO USTALENIA] **Kryterium sortowania (K2):** czy kolejność „od najnowszej do najstarszej” ma wynikać z daty ostatniej modyfikacji (`Zmieniono`), czy z daty utworzenia (`Utworzono`) — czyli czy edycja starej notatki przesuwa ją na początek listy i pliku?
-- [DO USTALENIA] **Pusta notatka i walidacja (K10):** czy próba zapisu pustej notatki ma być blokowana przez nieaktywną akcję zapisu, czy przez komunikat błędu po próbie zapisu; czy same białe znaki traktować jako puste; czy ta sama reguła dotyczy edycji; oraz czy dopuszczamy dwie notatki o tym samym tytule?
-- [DO USTALENIA] **Ochrona przed przypadkową utratą danych (K4, konstytucja pkt 5):** czy usunięcie notatki wymaga dodatkowego okna/pytania z potwierdzeniem, oraz czy program ostrzega przed przełączeniem na inną notatkę lub zamknięciem programu przy niezapisanych zmianach?
-- [DO USTALENIA] **Zakres aktualności listy (K7):** czy lista ma odświeżać się wyłącznie po operacjach w programie, czy również wykrywać ręczne zmiany pliku `notatki.md` wykonane w zewnętrznym edytorze podczas pracy aplikacji?
-- [DO USTALENIA] **Zachowanie przy uszkodzonym pliku (K12):** co dokładnie czyni plik uszkodzonym (błąd jednego wpisu vs całego pliku) i czy po wykryciu błędu program blokuje zapisywanie nowych notatek aż do naprawienia pliku?
-- [DO USTALENIA] **Bezpieczne znaki w treści notatki:** jak program ma rozróżniać treść notatki, jeśli użytkownik wpisze w niej linię `---` lub nagłówek `## ` używane jako znaczniki formatu w `notatki.md`?
-- [DO USTALENIA] **Wygląd listy i typ aplikacji:** jakie informacje pokazuje element listy (sam tytuł czy także data) oraz czy aplikacja ma być desktopowym programem okienkowym na Windows (jak w poprzedniej wersji)?
-
-Przyjęte założenia na start:
-
-- Notatka musi mieć tytuł i treść; pusty tytuł lub pusta treść nie są zapisywane.
-- Jeśli plik `notatki.md` nie istnieje, program rozpoczyna pracę z pustą listą i tworzy plik przy pierwszym zapisie.
-- Program nie importuje automatycznie danych z wcześniejszych plików JSON.
-- Jeśli plik jest uszkodzony lub zablokowany przez inny program, program informuje użytkownika o błędzie po polsku i nie nadpisuje pliku.
+- **Lokalizacja `notatki.md`:** bieżący katalog roboczy programu.
+- **Kryterium sortowania (K2):** data ostatniej modyfikacji (`Zmieniono`) malejąco, następnie `Utworzono` malejąco.
+- **Pusta notatka (K10):** aktywny przycisk zapisu wyświetla polski komunikat błędu przy pustym lub złożonym z samych białych znaków tytule bądź treści (zarówno przy tworzeniu, jak i edycji); powtarzające się tytuły są dozwolone.
+- **Ochrona przed utratą danych (K4, konstytucja pkt 5):** okno potwierdzenia przy usuwaniu oraz przy próbie przełączenia notatki lub zamknięcia programu z niezapisanymi zmianami.
+- **Aktualność listy (K7):** odświeżanie po każdej operacji w aplikacji i odczyt przy starcie (bez obserwacji zmian zewnętrznych w tle).
+- **Uszkodzony plik (K12):** błąd struktury w niepustym pliku blokuje zapis i edycję do czasu naprawienia pliku bez jego nadpisywania.
+- **Znaki `---` i `## ` w treści:** sekcję zaczyna wyłącznie para `## <tytuł>` + `<!-- id: <GUID> -->`, dzięki czemu treść może zawierać `---` i `## `.
+- **Wygląd listy i typ aplikacji:** desktopowy program okienkowy na Windows; na liście widoczne są tytuł i data ostatniej modyfikacji.
