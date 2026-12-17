@@ -46,3 +46,7 @@ Uruchomiono świeżą sesję planowania z dołączonymi wyłącznie dwoma plikam
 ### T02
 - Sprawdzone: `dotnet build Notatnik.sln` oraz `dotnet run --project tests/Notatnik.Tests --no-build`.
 - Wynik: 0 błędów, 0 ostrzeżeń; `5 zaliczonych, 0 nieudanych` (w tym polskie znaki UTF-8, `---` i `## ` wewnątrz treści, pusty plik, wykrywanie uszkodzonego GUID/brakującego separatora).
+
+### T03
+- Sprawdzone: `dotnet build Notatnik.sln` oraz `dotnet run --project tests/Notatnik.Tests --no-build`.
+- Wynik: 0 błędów, 0 ostrzeżeń; `8 zaliczonych, 0 nieudanych` (brak pliku przy starcie, powstanie przy pierwszym zapisie, ochrona uszkodzonego pliku, ochrona pliku tylko do odczytu i zablokowanego strumieniem).
