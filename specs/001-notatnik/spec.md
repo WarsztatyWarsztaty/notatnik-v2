@@ -114,3 +114,7 @@ Brak otwartych pytań — wszystkie wcześniejsze punkty zostały rozstrzygnięt
 - **Uszkodzony plik (K12):** błąd struktury w niepustym pliku blokuje zapis i edycję do czasu naprawienia pliku bez jego nadpisywania.
 - **Znaki `---` i `## ` w treści:** sekcję zaczyna wyłącznie para `## <tytuł>` + `<!-- id: <GUID> -->`, dzięki czemu treść może zawierać `---` i `## `.
 - **Wygląd listy i typ aplikacji:** desktopowy program okienkowy na Windows; na liście widoczne są tytuł i data ostatniej modyfikacji.
+- **Pusty plik `notatki.md` (0 bajtów lub same białe znaki):** traktowany jako poprawna, pusta lista notatek (bez błędu `K12`).
+- **Zapis bez zmian w edytowanej notatce:** pozostawia daty `Utworzono` i `Zmieniono` oraz kolejność wpisów bez zmian i wyświetla polski komunikat („Brak zmian do zapisania.”).
+- **Normalizacja tytułu i zachowanie treści:** tytuł jest jednowierszowy (znaki nowej linii zamieniane na spację i białe znaki z brzegów przycinane); w treści zachowywane są wszystkie linie, w tym ewentualne linie `---` (separator sekcji to ostatnie `---` bezpośrednio przed następną parą `## ` + `<!-- id: ... -->` albo końcem pliku).
+- **Stan formularza po starcie, zapisie i usunięciu:** po starcie i po usunięciu formularz jest w trybie nowej notatki (puste pola, brak zaznaczenia); po zapisie nowo utworzona lub zmieniona notatka pozostaje zaznaczona na liście.
