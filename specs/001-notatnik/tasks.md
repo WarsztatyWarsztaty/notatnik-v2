@@ -1,6 +1,6 @@
 # Zadania — 001 Notatnik
 
-- [ ] T01 Utwórz `.gitignore`, `Notatnik.sln`, projekty `Notatnik.Core`, `Notatnik.App` (WPF, bez zewnętrznych bibliotek), `Notatnik.Tests` (konsolowy runner bez zewnętrznych bibliotek) oraz model `Note.cs`.
+- [x] T01 Utwórz `.gitignore`, `Notatnik.sln`, projekty `Notatnik.Core`, `Notatnik.App` (WPF, bez zewnętrznych bibliotek), `Notatnik.Tests` (konsolowy runner bez zewnętrznych bibliotek) oraz model `Note.cs`.
       Gotowe, gdy: `dotnet build Notatnik.sln` kończy się bez błędów i ostrzeżeń, a `dotnet run --project tests/Notatnik.Tests` kończy się kodem `0`. Commit: `T01: Utwórz szkielet rozwiązania, projekty i model Note`.
 - [ ] T02 Zaimplementuj `MarkdownNoteParser.cs` (UTF-8, ścisły układ sekcji, zachowanie `---` i `## ` w treści, pusty plik, wykrywanie uszkodzeń) oraz testy `MarkdownNoteParserTests.cs`.
       Gotowe, gdy: wszystkie testy `MarkdownNoteParserTests` przechodzą dla `K1`, `K6`, `K12` (kod wyjścia `0`). Commit: `T02: Zaimplementuj parser Markdown i jego testy`.

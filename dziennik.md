@@ -36,3 +36,9 @@ Uruchomiono świeżą sesję planowania z dołączonymi wyłącznie dwoma plikam
   2. Nie wydzielił osobnego kroku na sam szablon i pierwszy commit projektu przed implementacją modelu.
 - **Czy zszedł na teren specyfikacji lub konstytucji?**
   Nie — nie zmienił zakresu wymagań ani zasad konstytucji i zachował ograniczenia z części „Czego nie robi” w sekcji „Poza planem”. Jednocześnie wyraźnie rozbudował architekturę (dodatkowe klasy serwisowe i projekt testowy), co dla tak małej aplikacji warto później uprościć, kiedy zostaną rozstrzygnięte punkty `[DO USTALENIA]`.
+
+## Zadanie 4.8 — Realizacja zadań T01–T07
+
+### T01
+- Sprawdzone: `dotnet build Notatnik.sln` (`Notatnik.Core`, `Notatnik.App`, `Notatnik.Tests`) oraz `dotnet run --project tests/Notatnik.Tests`.
+- Wynik: kompilacja powiodła się (0 błędów, 0 ostrzeżeń), testy: `1 zaliczonych, 0 nieudanych`.
